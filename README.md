@@ -6,6 +6,10 @@ A **Versão 2.0** mantém intacto o princípio do **Teste dos 3 Segundos** (apen
 
 - **Demo ao vivo (GitHub Pages):** [https://rogerinhoam.github.io/sacole-gestao-pwa/](https://rogerinhoam.github.io/sacole-gestao-pwa/)
 
+## 📸 Prévia
+
+![Prévia da interface](./docs/preview.png)
+
 ---
 
 ## Principais Funcionalidades (V2.0)
