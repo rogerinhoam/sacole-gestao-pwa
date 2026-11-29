@@ -1,0 +1,32 @@
+# Dependências e caches de ferramentas
+node_modules/
+.npm/
+.cache/
+
+# Logs e arquivos temporários
+*.log
+npm-debug.log*
+*.tmp
+*.bak
+backups/
+tmp/
+
+# Variáveis de ambiente locais
+.env
+.env.*
+!.env.example
+
+# Sistema operacional (Windows / macOS / Linux)
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+.AppleDouble
+.LSOverride
+*~
+
+# Editores / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo

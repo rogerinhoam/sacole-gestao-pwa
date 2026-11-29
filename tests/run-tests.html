@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Suíte de Testes — Sacolé Fácil PWA V2.0</title>
+    <style>
+      body {
+        font-family: Roboto, system-ui, sans-serif;
+        margin: 0;
+        padding: 20px;
+        background: #F6F8FA;
+        color: #0F172A;
+      }
+      .wrap {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .summary {
+        padding: 16px;
+        border-radius: 12px;
+        font-weight: 700;
+        margin-bottom: 16px;
+        background: #E2E8F0;
+      }
+      .summary.ok {
+        background: #DCFCE7;
+        color: #14532D;
+      }
+      .summary.fail {
+        background: #FEE2E2;
+        color: #7F1D1D;
+      }
+      .item {
+        background: #FFFFFF;
+        border: 1px solid #CBD5E1;
+        border-radius: 10px;
+        padding: 10px 14px;
+        margin-bottom: 8px;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .item.fail {
+        border-color: #DC2626;
+        background: #FEF2F2;
+      }
+      .item-suite {
+        font-size: 0.8rem;
+        color: #475569;
+        font-weight: 700;
+      }
+      .item-name {
+        font-weight: 700;
+      }
+      .item-msg {
+        color: #991B1B;
+        font-size: 0.9rem;
+        margin-top: 4px;
+        word-break: break-word;
+      }
+      .badge {
+        font-weight: 800;
+        flex-shrink: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Testes Automatizados — Sacolé Fácil V2.0</h1>
+      <div id="summary" class="summary">Executando testes...</div>
+      <div id="results"></div>
+    </div>
+
+    <script type="module" src="./run-tests.js"></script>
+  </body>
+</html>

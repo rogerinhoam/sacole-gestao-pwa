@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Sacolé Fácil">
+  <defs>
+    <linearGradient id="sf-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1E40AF"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#sf-bg)"/>
+  <rect x="3" y="3" width="58" height="58" rx="15" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
+
+  <!-- Sacolé Morango (esquerda) -->
+  <g transform="translate(20 35) rotate(-16)">
+    <polygon points="-4,-17 4,-17 1.8,-11.5 -1.8,-11.5" fill="#FCE7F3"/>
+    <rect x="-7" y="-10" width="14" height="27" rx="6" fill="#FFFFFF"/>
+    <rect x="-5.2" y="-4" width="10.4" height="19" rx="4.5" fill="#F43F5E"/>
+    <rect x="-3.6" y="-6.5" width="2" height="19" rx="1" fill="rgba(255,255,255,0.42)"/>
+    <rect x="-3.8" y="-12" width="7.6" height="3.4" rx="1.7" fill="#FBBF24"/>
+  </g>
+
+  <!-- Sacolé Maracujá (direita) -->
+  <g transform="translate(44 35) rotate(16)">
+    <polygon points="-4,-17 4,-17 1.8,-11.5 -1.8,-11.5" fill="#FEF3C7"/>
+    <rect x="-7" y="-10" width="14" height="27" rx="6" fill="#FFFFFF"/>
+    <rect x="-5.2" y="-4" width="10.4" height="19" rx="4.5" fill="#FBBF24"/>
+    <rect x="-3.6" y="-6.5" width="2" height="19" rx="1" fill="rgba(255,255,255,0.48)"/>
+    <rect x="-3.8" y="-12" width="7.6" height="3.4" rx="1.7" fill="#F43F5E"/>
+  </g>
+
+  <!-- Sacolé Menta (central) -->
+  <g transform="translate(32 33)">
+    <polygon points="-4.5,-19 4.5,-19 2,-13 -2,-13" fill="#D1FAE5"/>
+    <rect x="-8" y="-11" width="16" height="31" rx="7" fill="#FFFFFF"/>
+    <rect x="-6" y="-4.5" width="12" height="22" rx="5" fill="#34D399"/>
+    <rect x="-4" y="-7.5" width="2.2" height="22" rx="1.1" fill="rgba(255,255,255,0.46)"/>
+    <rect x="-4.2" y="-13.5" width="8.4" height="3.6" rx="1.8" fill="#1D4ED8"/>
+  </g>
+
+  <!-- Selo de agilidade / controle -->
+  <circle cx="49" cy="49" r="9" fill="#FFFFFF"/>
+  <path d="M45 49.2 L47.8 52 L53.2 46.2" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

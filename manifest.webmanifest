@@ -1,0 +1,67 @@
+{
+  "id": "./",
+  "name": "Sacolé Fácil — Estoque, Vendas e Fiado",
+  "short_name": "Sacolé Fácil",
+  "description": "Controle offline de estoque no freezer, vendas rápidas com baixa automática e contas a receber (fiado) para sacolés.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
+  "orientation": "portrait",
+  "theme_color": "#1D4ED8",
+  "background_color": "#F6F8FA",
+  "categories": ["business", "finance", "productivity"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-192-maskable.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Nova Venda",
+      "short_name": "Vender",
+      "description": "Abrir direto na tela rápida de vendas",
+      "url": "./#vender",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Repor Estoque",
+      "short_name": "Estoque",
+      "description": "Conferir e repor sabores no freezer",
+      "url": "./#estoque",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Ver Fiados",
+      "short_name": "Fiado",
+      "description": "Consultar clientes e receber pagamentos",
+      "url": "./#fiado",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

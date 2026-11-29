@@ -1,0 +1,892 @@
+/* Estilos específicos das 4 telas principais e extensões V2.0 — Zero rolagem horizontal em 360px */
+
+.view-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.view-section-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+/* =========================================================
+   TELA VENDER (PDV Rápido)
+   ========================================================= */
+.sell-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sell-repeat-btn {
+  width: 100%;
+  justify-content: space-between;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+}
+
+.flavor-sell-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.flavor-sell-card {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.flavor-sell-card--selected {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+:root[data-theme="dark"] .flavor-sell-card--selected {
+  border-color: var(--primary-fg);
+  background: rgba(37, 99, 235, 0.22);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] .flavor-sell-card--selected {
+    border-color: var(--primary-fg);
+    background: rgba(37, 99, 235, 0.22);
+  }
+}
+
+.flavor-sell-card--empty {
+  opacity: 0.78;
+}
+
+.flavor-sell-card__tap {
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  padding: 2px 4px 2px 2px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  transition: transform 90ms ease, opacity 120ms ease;
+}
+
+.flavor-sell-card__tap:active {
+  transform: scale(0.985);
+  opacity: 0.86;
+}
+
+.flavor-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+}
+
+.flavor-sell-card__meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.flavor-sell-card__name {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.flavor-sell-card__sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.flavor-sell-card__price {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.qty-stepper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Card compacto em 360px: oculta botão − e contador 0 quando qty === 0, liberando +82px ao nome */
+.qty-stepper--zero .qty-stepper__btn--minus,
+.qty-stepper--zero .qty-stepper__value,
+.qty-stepper--zero .qty-stepper__value-btn {
+  display: none;
+}
+
+.qty-stepper__btn {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  font-weight: 800;
+  transition: transform 90ms ease, background-color 140ms ease;
+}
+
+.qty-stepper__btn:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.qty-stepper__btn--minus {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+}
+
+.qty-stepper__btn--plus {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+.qty-stepper__value {
+  min-width: 28px;
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+/* Contador clicável quando qty > 0 para atalho rápido 5 / 10 / 15 / digitar */
+.qty-stepper__value-btn {
+  min-width: 36px;
+  min-height: 44px;
+  padding: 0 4px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  transition: transform 90ms ease, background-color 120ms ease;
+}
+
+.qty-stepper__value-btn:active {
+  transform: scale(0.95);
+  background: var(--bg-subtle);
+}
+
+/* Faixa do Modo Bolsa Térmica / Isopor */
+.cooler-strip {
+  background: var(--primary-soft);
+  color: var(--primary-text);
+  border: 1px solid var(--primary-border);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cooler-strip__info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 170px;
+}
+
+.cooler-strip__text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.cooler-strip__title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.cooler-strip__sub {
+  font-size: 0.78rem;
+  opacity: 0.92;
+  line-height: 1.25;
+}
+
+.cooler-strip__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Pagamento no Bottom Sheet */
+.payment-methods {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.payment-btn {
+  min-height: 62px;
+  padding: 8px 6px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: transform 90ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+.payment-btn:active {
+  transform: scale(0.97);
+}
+
+.payment-btn--active-cash {
+  background: var(--success-soft);
+  border-color: var(--success);
+  color: var(--success-text);
+}
+
+.payment-btn--active-pix {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary-text);
+}
+
+.payment-btn--active-credit {
+  background: var(--warning-soft);
+  border-color: var(--warning);
+  color: var(--warning-text);
+}
+
+/* Pagamento dividido (ex.: Dinheiro + Pix ou Entrada + Fiado) em 360px sem rolagem horizontal */
+.split-payment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.split-payment-row {
+  display: grid;
+  grid-template-columns: minmax(104px, 1fr) minmax(0, 1.1fr) auto;
+  gap: 8px;
+  align-items: center;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 8px;
+}
+
+.split-payment-row .select,
+.split-payment-row .input {
+  min-width: 0;
+  padding: 8px 10px;
+}
+
+.split-payment-row__remove {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--danger-text);
+  background: var(--danger-soft);
+  border: 1px solid var(--danger-border);
+  transition: transform 90ms ease;
+}
+
+.split-payment-row__remove:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.change-box {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--success-soft);
+  color: var(--success-text);
+  border: 1px solid var(--success-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.change-box--short {
+  background: var(--danger-soft);
+  color: var(--danger-text);
+  border-color: var(--danger-border);
+}
+
+.autocomplete-list {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  overflow: hidden;
+  max-height: 190px;
+  overflow-y: auto;
+}
+
+.autocomplete-item {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.autocomplete-item:last-child {
+  border-bottom: 0;
+}
+
+.autocomplete-item:active {
+  background: var(--bg-subtle);
+}
+
+/* =========================================================
+   TELA ESTOQUE (Freezer, Cardápio, Bolsa Térmica e Encomendas)
+   ========================================================= */
+.stock-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.stock-hero__numbers {
+  flex: 1 1 160px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stock-hero__total {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.15;
+}
+
+.stock-hero__sub {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.stock-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.menu-banner-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 150px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+}
+
+.flavor-stock-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.flavor-stock-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.flavor-stock-card__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.flavor-stock-card__name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  word-break: break-word;
+}
+
+.stock-velocity {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.flavor-stock-card__qty {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.flavor-stock-card__qty-num {
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.flavor-stock-card__qty-label {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.flavor-stock-card__actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
+}
+
+/* Swatches 4x2 com alvo tátil >= 48x48px */
+.color-swatches {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  justify-items: center;
+}
+
+.color-swatch {
+  width: 100%;
+  max-width: 56px;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid rgba(15, 23, 42, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 90ms ease;
+}
+
+.color-swatch:active {
+  transform: scale(0.94);
+}
+
+.color-swatch--active {
+  border-color: var(--text-primary);
+  box-shadow: inset 0 0 0 2px var(--bg-surface);
+}
+
+.quick-add-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+/* Cartões de Encomendas Agendadas e Reservas */
+.order-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: var(--shadow-sm);
+}
+
+.order-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.order-card__title {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.order-card__customer {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.order-card__date {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.order-card__items {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.order-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.order-card__total {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.order-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* =========================================================
+   TELA FIADO (Contas a Receber)
+   ========================================================= */
+.debt-hero {
+  background: var(--warning-soft);
+  border: 1px solid var(--warning-border);
+  color: var(--warning-text);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.debt-hero__label {
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.debt-hero__amount {
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.debt-hero__count {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+.debt-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.debt-card__tap {
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  padding: 2px 4px 2px 0;
+  border-radius: var(--radius-sm);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: transform 90ms ease, opacity 120ms ease;
+}
+
+.debt-card__tap:active {
+  transform: scale(0.985);
+  opacity: 0.84;
+}
+
+.debt-card__name {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.debt-card__meta {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.debt-card__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.debt-card__total {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--warning-text);
+}
+
+/* =========================================================
+   TELA RESUMO, GASTOS, HISTÓRICO E BACKUP
+   ========================================================= */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.kpi-card {
+  min-width: 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kpi-card--wide {
+  grid-column: 1 / -1;
+}
+
+.kpi-card--success {
+  background: var(--success-soft);
+  border-color: var(--success-border);
+  color: var(--success-text);
+}
+
+.kpi-card--warning {
+  background: var(--warning-soft);
+  border-color: var(--warning-border);
+  color: var(--warning-text);
+}
+
+.kpi-card--danger {
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
+  color: var(--danger-text);
+}
+
+.kpi-card__label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.kpi-card--success .kpi-card__label,
+.kpi-card--success .kpi-card__sub {
+  color: var(--success-text);
+}
+
+.kpi-card--warning .kpi-card__label,
+.kpi-card--warning .kpi-card__sub {
+  color: var(--warning-text);
+}
+
+.kpi-card--danger .kpi-card__label,
+.kpi-card--danger .kpi-card__sub {
+  color: var(--danger-text);
+}
+
+.kpi-card__value {
+  font-size: clamp(1.12rem, 5.2vw, 1.38rem);
+  font-weight: 800;
+  line-height: 1.15;
+  word-break: break-word;
+}
+
+.kpi-card--wide .kpi-card__value {
+  font-size: clamp(1.35rem, 6.2vw, 1.68rem);
+}
+
+.kpi-card__sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Cartão de Gastos de Mercado */
+.expense-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.expense-card__info {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.expense-card__title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.expense-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.expense-card__right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.expense-card__amount {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--danger-text);
+}
+
+.expense-card__delete {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--danger-text);
+  background: var(--danger-soft);
+  border: 1px solid var(--danger-border);
+  transition: transform 90ms ease;
+}
+
+.expense-card__delete:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.ranking-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ranking-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.ranking-row__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.92rem;
+}
+
+.ranking-bar {
+  height: 7px;
+  border-radius: 99px;
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.ranking-bar__fill {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--primary);
+}
+
+.sale-history-item {
+  width: 100%;
+  min-height: var(--tap-min);
+  text-align: left;
+  padding: 12px 4px;
+  border-radius: var(--radius-sm);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transition: transform 90ms ease, opacity 120ms ease;
+}
+
+.sale-history-item:active {
+  transform: scale(0.985);
+  opacity: 0.85;
+}
+
+.sale-history-item:last-child {
+  border-bottom: 0;
+}
+
+.sale-history-item--cancelled {
+  opacity: 0.68;
+}
+
+.backup-actions-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.divider-line {
+  height: 1px;
+  background: var(--border-subtle);
+  width: 100%;
+}

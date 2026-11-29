@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1D4ED8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0B1120" media="(prefers-color-scheme: dark)" />
+    <meta id="theme-color" name="theme-color" content="#1D4ED8" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="description" content="Aplicativo offline-first para controle de estoque no freezer, vendas rápidas e fiado de sacolés." />
+    <title>Sacolé Fácil — Estoque, Vendas e Fiado</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/components.css" />
+    <link rel="stylesheet" href="./styles/views.css" />
+    <link rel="modulepreload" href="./src/main.js" />
+    <link rel="modulepreload" href="./src/db/repository.js" />
+    <link rel="modulepreload" href="./src/state/store.js" />
+    <link rel="modulepreload" href="./src/ui/views/sellView.js" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="app-header__title-wrap">
+          <img src="./icons/icon-192.png" alt="" class="app-header__logo" width="30" height="30" />
+          <h1 id="header-title" class="app-header__title">Vender Sacolés</h1>
+        </div>
+        <div id="network-status-chip" class="app-header__status" aria-live="polite">
+          <span class="app-header__dot"></span>
+          <span>Salvo no aparelho</span>
+        </div>
+      </header>
+
+      <div id="update-banner" class="app-update-banner" hidden>
+        <span class="app-update-banner__text">Nova versão disponível</span>
+        <button id="btn-apply-update" type="button" class="btn btn--sm btn--primary">Atualizar</button>
+      </div>
+
+      <main id="app-main" class="app-main" tabindex="-1"></main>
+
+      <div id="cart-bar-root"></div>
+
+      <nav class="bottom-nav" aria-label="Navegação principal">
+        <button type="button" class="bottom-nav__item bottom-nav__item--active" data-tab-btn="sell">
+          <span class="bottom-nav__icon">
+            <span data-nav-icon></span>
+          </span>
+          <span>Vender</span>
+        </button>
+        <button type="button" class="bottom-nav__item" data-tab-btn="stock">
+          <span class="bottom-nav__icon">
+            <span data-nav-icon></span>
+          </span>
+          <span>Estoque</span>
+        </button>
+        <button type="button" class="bottom-nav__item" data-tab-btn="debt">
+          <span class="bottom-nav__icon">
+            <span data-nav-icon></span>
+            <span id="nav-debt-badge" class="bottom-nav__badge" hidden>0</span>
+          </span>
+          <span>Fiado</span>
+        </button>
+        <button type="button" class="bottom-nav__item" data-tab-btn="summary">
+          <span class="bottom-nav__icon">
+            <span data-nav-icon></span>
+            <span id="nav-summary-dot" class="bottom-nav__dot" hidden aria-label="Backup recomendado"></span>
+          </span>
+          <span>Resumo</span>
+        </button>
+      </nav>
+    </div>
+
+    <div id="sheet-root"></div>
+    <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
